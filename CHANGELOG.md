@@ -1,6 +1,13 @@
 CHANGELOG
 =========
 
+1.2.0 (2026-12-07)
+------------------
+
+* `symfony/mailer`, `symfony/mime` and `symfony/event-dispatcher` may now be `^8.0` as well as
+  `^5.4`, `^6.4` or `^7.0`. Nothing in `src/` changed, and what is sent to SparkPost is the same on
+  every Symfony version
+
 1.1.0 (2026-11-03)
 ------------------
 
