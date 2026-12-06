@@ -22,7 +22,7 @@ vendor/bin/phpunit --filter test_name           # one test (methods are snake_ca
 
 # the corners CI covers
 composer update --with="symfony/mailer:^5.4" --with="symfony/mime:^5.4" --prefer-lowest
-composer update --with="symfony/mailer:^7.0" --with="symfony/mime:^7.0"
+composer update --with="symfony/mailer:^8.0" --with="symfony/mime:^8.0" --with="symfony/event-dispatcher:^8.0"
 ```
 
 PHPStan runs at **level 10** over `src` and `tests`.
@@ -89,8 +89,9 @@ any time. It has to come from outside the package either way, for the same reaso
 
 ## Symfony 5.4 is supported on purpose
 
-The constraint is `^5.4|^6.4|^7.0`, and 5.4 is not there by accident or generosity. **This package
-runs inside host applications that bundle `symfony/mailer` and `symfony/mime` themselves, at 5.4.**
+The constraint is `^5.4|^6.4|^7.0|^8.0`, and 5.4 is not there by accident or generosity. **This
+package runs inside host applications that bundle `symfony/mailer` and `symfony/mime` themselves, at
+5.4.**
 An extension to such a host installs its own `vendor/` alongside the host's, and the host's
 autoloader resolves `Symfony\Component\Mailer\*` first — so whatever the extension declares, 5.4 is
 what the code actually runs against. Declaring `^6.4` would resolve cleanly in Composer and then
@@ -101,7 +102,7 @@ the suite passes, and it breaks only in somebody else's production.
 
 Consequences when writing code here:
 
-- **Only use API present in all three.** `Email::addPart()` arrived in 6.2 and
+- **Only use API present in all four.** `Email::addPart()` arrived in 6.2 and
   `Email::attachPart()` replaced it in 7.0; `attach()` and `embed()` are in every one, which is why the
   tests use those. `TextPart::getDisposition()`, `getName()` and `DataPart::getFilename()` are all
   post-5.4 — read the prepared headers instead, as `EmailConverter` does.

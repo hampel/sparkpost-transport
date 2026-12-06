@@ -302,7 +302,7 @@ as though it were addressed normally.
 
 ## Symfony versions
 
-`^5.4|^6.4|^7.0`, and the suite runs against all three. 5.4 is included deliberately: this
+`^5.4|^6.4|^7.0|^8.0`, and the suite runs against all four. 5.4 is included deliberately: this
 package is used inside host applications that bundle Symfony themselves at 5.4 and load
 their own copy first, so a consumer there cannot substitute a newer one.
 
